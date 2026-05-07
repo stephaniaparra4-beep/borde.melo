@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BordeMelo</title>
+
+<!-- N8N CHAT -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet"/>
+
+<style>
+
+/* =========================
+   CHAT MELITO
+========================= */
+
+:root{
+  --chat--color-primary:#7c3aed;
+  --chat--color-primary-shade-50:#6d28d9;
+  --chat--color-secondary:#2563eb;
+  --chat--color-white:#ffffff;
+  --chat--color-light:#eef2ff;
+  --chat--color-dark:#111827;
+  --chat--window--width:380px;
+  --chat--window--height:650px;
+  --chat--border-radius:22px;
+  --chat--header--background:linear-gradient(135deg,#7c3aed,#2563eb);
+  --chat--header--color:#ffffff;
+  --chat--message--bot--background:#eef2ff;
+  --chat--message--bot--color:#111827;
+  --chat--message--user--background:linear-gradient(135deg,#7c3aed,#2563eb);
+  --chat--message--user--color:#ffffff;
+  --chat--toggle--background:linear-gradient(135deg,#7c3aed,#2563eb);
+}
+
+/* =========================
+   BASE
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.8)),
+    url('https://i.imgur.com/25YZxbZ.jpg');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:70px;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,#7c3aed,#2563eb);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+  font-size:22px;
+  max-width:700px;
+  margin:auto;
+  margin-bottom:30px;
+  line-height:1.5;
+}
+
+.btn-hero{
+  display:inline-block;
+  padding:15px 35px;
+  background:linear-gradient(135deg,#7c3aed,#2563eb);
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.btn-hero:hover{
+  transform:scale(1.05);
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.filtros-botones{
+  margin-top:40px;
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.filtros-botones button{
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  background:#1e293b;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.filtros-botones button:hover{
+  background:linear-gradient(135deg,#7c3aed,#2563eb);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout{
+  display:grid;
+  grid-template-columns:3fr 1fr;
+  gap:30px;
+  padding:50px;
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+
+.productos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.producto{
+  background:#111827;
+  padding:20px;
+  border-radius:18px;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.producto:hover{
+  transform:translateY(-5px);
+}
+
+.producto img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.producto h3{
+  margin-bottom:10px;
+}
+
+.producto p{
+  color:#cbd5e1;
+  margin-bottom:15px;
+}
+
+.producto button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#7c3aed,#2563eb);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* =========================
+   CARRITO
+========================= */
+
+.carrito{
+  background:#111827;
+  padding:25px;
+  border-radius:20px;
+  height:max-content;
+  position:sticky;
+  top:20px;
+}
+
+.carrito h2{
+  margin-bottom:20px;
+}
+
+.carrito ul{
+  margin:20px 0;
+  list-style:none;
+}
+
+.carrito li{
+  margin-bottom:10px;
+}
+
+.resumen{
+  margin-top:20px;
+  font-size:20px;
+}
+
+.vaciar,
+.finalizar{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  margin-top:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.vaciar{
+  background:#334155;
+  color:white;
+}
+
+.finalizar{
+  background:linear-gradient(135deg,#7c3aed,#2563eb);
+  color:white;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+section{
+  padding:70px 50px;
+}
+
+section h2{
+  font-size:40px;
+  margin-bottom:30px;
+  text-align:center;
+}
+
+/* =========================
+   BENEFICIOS
+========================= */
+
+.beneficios-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.beneficio-card{
+  background:#111827;
+  padding:30px;
+  border-radius:18px;
+  text-align:center;
+  font-size:20px;
+}
+
+/* =========================
+   RECOMENDADOS
+========================= */
+
+.recomendados-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+/* =========================
+   TOP
+========================= */
+
+.carrusel-top{
+  display:flex;
+  gap:20px;
+  overflow:auto;
+  padding-bottom:10px;
+}
+
+/* =========================
+   DUELO
+========================= */
+
+.duelo-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+/* =========================
+   TAGS
+========================= */
+
+.tag-top{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:linear-gradient(135deg,#7c3aed,#2563eb);
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  background:#020617;
+  padding:50px;
+  text-align:center;
+  line-height:2;
+}
+
+.copy{
+  margin-top:20px;
+  color:#94a3b8;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+  .duelo-container{
+    grid-template-columns:1fr;
+  }
+  .hero-content h1{
+    font-size:50px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>🧵 BordeMelo</h1>
+      <p>Bordados personalizados que convierten tus ideas en piezas únicas</p>
+      <a href="#productos" class="btn-hero">Ver productos</a>
+      <div class="filtros-botones">
+        <button onclick="filtrar('todos')">Todos</button>
+        <button onclick="filtrar('Bordados')">Bordados</button>
+        <button onclick="filtrar('Chaquetas')">Chaquetas</button>
+        <button onclick="filtrar('Gorras')">Gorras</button>
+        <button onclick="filtrar('Parches')">Parches</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <main class="layout">
+
+    <section id="productos" class="productos"></section>
+
+    <!-- CARRITO -->
+    <aside class="carrito">
+      <h2>🛒 Tu carrito</h2>
+      <p>Productos: <span id="cantidad-carrito">0</span></p>
+      <ul id="lista-carrito"></ul>
+      <div class="resumen">
+        <p>Total: <span id="total">$0</span></p>
+      </div>
+      <button class="vaciar" onclick="vaciarCarrito()">Vaciar</button>
+      <button class="finalizar" onclick="finalizarCompra()">Pagar</button>
+    </aside>
+
+  </main>
+
+  <!-- BENEFICIOS -->
+  <section class="beneficios-section">
+    <h2>✨ ¿Por qué comprar aquí?</h2>
+    <div class="beneficios-grid">
+      <div class="beneficio-card">🎨 Personalización total</div>
+      <div class="beneficio-card">💪 Alta calidad</div>
+      <div class="beneficio-card">✨ Acabado premium</div>
+      <div class="beneficio-card">🧵 Bordados únicos</div>
+    </div>
+  </section>
+
+  <!-- RECOMENDADOS -->
+  <section class="recomendados-section">
+    <h2>🌟 Recomendados</h2>
+    <div id="recomendados" class="recomendados-grid"></div>
+  </section>
+
+  <!-- TOP -->
+  <section class="ranking-elo">
+    <h2>🔥 Top de la tienda</h2>
+    <div id="top-elo" class="carrusel-top"></div>
+  </section>
+
+  <!-- DUELO -->
+  <section class="duelo-section">
+    <h2>⚔️ ¿Cuál te gusta más?</h2>
+    <div id="duelo-container" class="duelo-container"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Contacto:</strong></p>
+    <p>📍 Bogotá • Alquería</p>
+    <p>📲 WhatsApp - 3246677580 | 📸 Instagram @bordemelo</p>
+    <p>💵 Medios de pago: Nequi, Daviplata, Bre-b</p>
+    <p class="copy">© 2026 Bordemelo - Todos los derechos reservados</p>
+  </footer>
+
+</div>
+
+<!-- SCRIPT TIENDA -->
+<script>
+
+const productos = [
+  { id:1,  nombre:"Bordado Crash Bandicoot", precio:60000,  categoria:"Bordados",  img:"https://i.imgur.com/SkfeeUn.jpg" },
+  { id:2,  nombre:"Bordado Goku",            precio:70000,  categoria:"Bordados",  img:"https://i.imgur.com/15i4svN.jpg" },
+  { id:3,  nombre:"Bordado Mascota",         precio:90000,  categoria:"Bordados",  img:"https://i.imgur.com/MkZdZu3.jpg" },
+  { id:4,  nombre:"Bordado Samurai",         precio:110000, categoria:"Bordados",  img:"https://i.imgur.com/LxukpiD.jpg" },
+  { id:5,  nombre:"Bordado Tigre",           precio:100000, categoria:"Bordados",  img:"https://i.imgur.com/RTsSnTP.jpg" },
+  { id:6,  nombre:"Chaqueta Colibrí",        precio:180000, categoria:"Chaquetas", img:"https://i.imgur.com/D0X4gck.jpg" },
+  { id:7,  nombre:"Chaqueta Dragon Ball",    precio:200000, categoria:"Chaquetas", img:"https://i.imgur.com/25YZxbZ.jpg" },
+  { id:8,  nombre:"Chaqueta Iguana",         precio:220000, categoria:"Chaquetas", img:"https://i.imgur.com/GqB82J4.jpg" },
+  { id:9,  nombre:"Chaleco Heavy Metal",     precio:180000, categoria:"Chaquetas", img:"https://i.imgur.com/LtNQdv5.jpg" },
+  { id:10, nombre:"Chaqueta Tigre",          precio:210000, categoria:"Chaquetas", img:"https://i.imgur.com/5DtwaYx.jpg" },
+  { id:11, nombre:"Gorra Bad",               precio:40000,  categoria:"Gorras",    img:"https://i.imgur.com/lJQ06gr.jpg" },
+  { id:12, nombre:"Gorra Rosa",              precio:40000,  categoria:"Gorras",    img:"https://i.imgur.com/21LpYjo.jpg" },
+  { id:13, nombre:"Parche Rick",             precio:20000,  categoria:"Parches",   img:"https://i.imgur.com/7nht4gh.jpg" },
+  { id:14, nombre:"Parches Mario",           precio:20000,  categoria:"Parches",   img:"https://i.imgur.com/OCZbmjB.jpg" },
+  { id:15, nombre:"Parches General",         precio:20000,  categoria:"Parches",   img:"https://i.imgur.com/U1MB2AS.jpg" }
+];
+
+let carrito = new Map();
+
+function format(v){
+  return new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP"}).format(v);
+}
+
+function render(lista = productos){
+  const cont = document.getElementById("productos");
+  cont.innerHTML = "";
+  lista.forEach(p=>{
+    cont.innerHTML += `
+      <div class="producto">
+        <img src="${p.img}" alt="${p.nombre}">
+        <h3>${p.nombre}</h3>
+        <p>${format(p.precio)}</p>
+        <button onclick="add(${p.id})">Agregar</button>
+      </div>`;
+  });
+}
+
+function filtrar(categoria){
+  if(categoria === "todos"){
+    render();
+  }else{
+    render(productos.filter(p => p.categoria === categoria));
+  }
+}
+
+function add(id){
+  if(carrito.has(id)){
+    carrito.get(id).cantidad++;
+  }else{
+    const p = productos.find(x=>x.id===id);
+    carrito.set(id,{...p,cantidad:1});
+  }
+  updateCart();
+}
+
+function updateCart(){
+  const lista = document.getElementById("lista-carrito");
+  lista.innerHTML = "";
+  let total = 0;
+  let cantidad = 0;
+  carrito.forEach(i=>{
+    total += i.precio * i.cantidad;
+    cantidad += i.cantidad;
+    lista.innerHTML += `<li>${i.nombre} x${i.cantidad}</li>`;
+  });
+  document.getElementById("total").textContent = format(total);
+  document.getElementById("cantidad-carrito").textContent = cantidad;
+}
+
+function vaciarCarrito(){
+  carrito.clear();
+  updateCart();
+}
+
+function finalizarCompra(){
+  alert("Gracias por comprar en BordeMelo 🧵");
+}
+
+function renderRecomendados(){
+  const cont = document.getElementById("recomendados");
+  const random = [...productos].sort(()=>0.5 - Math.random()).slice(0,4);
+  cont.innerHTML = "";
+  random.forEach(p=>{
+    cont.innerHTML += `
+      <div class="producto">
+        <img src="${p.img}" alt="${p.nombre}">
+        <h3>${p.nombre}</h3>
+        <p>${format(p.precio)}</p>
+        <span class="tag-top">🔥 Recomendado</span>
+        <button onclick="add(${p.id})">Agregar</button>
+      </div>`;
+  });
+}
+
+function renderTop(){
+  const cont = document.getElementById("top-elo");
+  cont.innerHTML = "";
+  productos.slice(0,5).forEach(p=>{
+    cont.innerHTML += `
+      <div class="producto" style="min-width:250px;">
+        <img src="${p.img}" alt="${p.nombre}">
+        <h3>${p.nombre}</h3>
+        <p>${format(p.precio)}</p>
+        <span class="tag-top">⭐ Más vendido</span>
+        <button onclick="add(${p.id})">Agregar</button>
+      </div>`;
+  });
+}
+
+function renderDuelo(){
+  const cont = document.getElementById("duelo-container");
+  const random = [...productos].sort(()=>0.5 - Math.random());
+  const p1 = random[0];
+  const p2 = random[1];
+  cont.innerHTML = `
+    <div class="producto">
+      <img src="${p1.img}" alt="${p1.nombre}">
+      <h3>${p1.nombre}</h3>
+      <p>${format(p1.precio)}</p>
+      <button onclick="renderDuelo()">🔥 Elegir</button>
+    </div>
+    <div class="producto">
+      <img src="${p2.img}" alt="${p2.nombre}">
+      <h3>${p2.nombre}</h3>
+      <p>${format(p2.precio)}</p>
+      <button onclick="renderDuelo()">🔥 Elegir</button>
+    </div>`;
+}
+
+render();
+renderRecomendados();
+renderTop();
+renderDuelo();
+
+</script>
+
+<!-- CHAT MELITO -->
+<script type="module">
+import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+createChat({
+  webhookUrl: 'https://stephania.app.n8n.cloud/webhook/5d7e18d7-3d0c-44fb-857e-0aa8e5eccb1c/chat',
+  mode: 'window',
+  showWelcomeScreen: true,
+  initialMessages: [
+    '👋 Hola, soy MELITO',
+    '🧵 Estoy aquí para ayudarte con bordados, chaquetas y parches personalizados.'
+  ],
+  i18n: {
+    es: {
+      title: 'MELITO',
+      subtitle: 'Asesor virtual de BordeMelo',
+      footer: '⚡ Powered by n8n',
+      getStarted: 'Nueva conversación',
+      inputPlaceholder: 'Escribe tu mensaje...'
+    }
+  }
+});
+</script>
+
+</body>
+</html>
